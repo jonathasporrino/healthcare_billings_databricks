@@ -1,0 +1,11 @@
+# onprem/docker-compose.yml
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    ports: ["1521:1521"]
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: healthcare
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD}
+    volumes: ["oradata:/opt/oracle/oradata"]
+volumes: { oradata: {} }
