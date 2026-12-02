@@ -12,3 +12,5 @@ state.json
 .venv
 .env
 
+# UV generated files
+.DS_Store

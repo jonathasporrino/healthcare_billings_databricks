@@ -20,7 +20,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.cta_faturada_ext);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_faturada_ext;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_faturada_ext
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW cta_faturada_ext_cdc AS AUTO CDC INTO hospital_billing.silver.cta_faturada_ext
 FROM STREAM(cta_faturada_ext_clean)
@@ -47,7 +48,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.cta_paciente_ext);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_paciente_ext;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_paciente_ext
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW cta_paciente_ext_cdc AS AUTO CDC INTO hospital_billing.silver.cta_paciente_ext
 FROM STREAM(cta_paciente_ext_clean)
@@ -74,7 +76,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.cta_faturada_int);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_faturada_int;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_faturada_int
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW cta_faturada_int_cdc AS AUTO CDC INTO hospital_billing.silver.cta_faturada_int
 FROM STREAM(cta_faturada_int_clean)
@@ -101,7 +104,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.cta_paciente_int);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_paciente_int;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.cta_paciente_int
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW cta_paciente_int_cdc AS AUTO CDC INTO hospital_billing.silver.cta_paciente_int
 FROM STREAM(cta_paciente_int_clean)

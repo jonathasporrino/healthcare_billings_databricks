@@ -21,7 +21,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.aih);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.aih;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.aih
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW aih_cdc AS AUTO CDC INTO hospital_billing.silver.aih
 FROM STREAM(aih_clean)
@@ -53,7 +54,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.tu_bpa_unificada);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.tu_bpa_unificada;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.tu_bpa_unificada
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW tu_bpa_unificada_cdc AS AUTO CDC INTO hospital_billing.silver.tu_bpa_unificada
 FROM STREAM(tu_bpa_unificada_clean)
@@ -77,7 +79,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.laudo_apac);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.laudo_apac;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.laudo_apac
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW laudo_apac_cdc AS AUTO CDC INTO hospital_billing.silver.laudo_apac
 FROM STREAM(laudo_apac_clean)
@@ -98,7 +101,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.laudo_pac_cobr_servico);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.laudo_pac_cobr_servico;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.laudo_pac_cobr_servico
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW laudo_pac_cobr_servico_cdc AS AUTO CDC INTO hospital_billing.silver.laudo_pac_cobr_servico
 FROM STREAM(laudo_pac_cobr_servico_clean)

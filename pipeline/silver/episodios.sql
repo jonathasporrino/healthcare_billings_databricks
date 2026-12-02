@@ -16,7 +16,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.baa);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.baa;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.baa
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW baa_cdc AS AUTO CDC INTO hospital_billing.silver.baa
 FROM STREAM(baa_clean)
@@ -41,7 +42,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.fia);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.fia;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.fia
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW fia_cdc AS AUTO CDC INTO hospital_billing.silver.fia
 FROM STREAM(fia_clean)
@@ -62,7 +64,8 @@ SELECT
   _extract_ts
 FROM STREAM(hospital_billing.bronze.fia_tipo_plano);
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.fia_tipo_plano;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.fia_tipo_plano
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW fia_tipo_plano_cdc AS AUTO CDC INTO hospital_billing.silver.fia_tipo_plano
 FROM STREAM(fia_tipo_plano_clean)

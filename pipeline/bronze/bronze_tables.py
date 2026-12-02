@@ -10,15 +10,16 @@ TABLES = [
 ]
 
 def bronze(table):
-    @dp.tables(name=f"hospital_billing.bronze.{table}",
-            comment=f"Raw oracle extracts of {table}; append-only, all colums text")
+    @dp.table(name=f"hospital_billing.bronze.{table}",
+            comment=f"Raw oracle extracts of {table}; append-only, all colums text",
+            table_properties={"delta.feature.timestampNtz": "supported"})
     def _():
-        return (spark.readStream.format("cloudFiles)
+        return (spark.readStream.format("cloudFiles")
                                         .option("cloudFiles.format", "parquet")
                                         .load(f"{LANDING}/{table}")
                                         .select("*", 
                                         F.col("_metadata.file_path").alias("_source_file"),
-                                        F.col(current_timestamp()).alias("_ingested_at)
+                                        F.current_timestamp().alias("_ingested_at")
                                         ))
 for t in TABLES:
     bronze(t)

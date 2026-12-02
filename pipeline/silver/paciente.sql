@@ -17,7 +17,8 @@ FROM (
   FROM STREAM(hospital_billing.bronze.paciente)
 );
 
-CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.paciente;
+CREATE OR REFRESH STREAMING TABLE hospital_billing.silver.paciente
+TBLPROPERTIES ('delta.feature.timestampNtz' = 'supported');
 
 CREATE FLOW paciente_cdc AS AUTO CDC INTO hospital_billing.silver.paciente
 FROM STREAM(paciente_clean)
